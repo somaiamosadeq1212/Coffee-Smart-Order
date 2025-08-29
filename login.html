@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script src="index.js"></script>
+
+
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+ <link rel="stylesheet" href="style.css">
+    <!-- <link rel="stylesheet" href="bootstrap-5.3.6-dist/css/bootstrap.min.css"> -->
+
+<!-- online bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+
+
+        <link rel="stylesheet" href="css/font-awesome.min.css">
+
+    <style>
+        /* body{
+            font-family: 'segoe UI' sans-serif;
+            background: linear-gradient(to right, #e6d3c7, #dddcda);
+            padding: 40px;
+            margin: 0;
+        }*/
+
+        .contaner{
+            max-width: 350px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 90px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+         .contanr{
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 80px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        h2{
+            text-align: center;
+            color: #5a3e36;
+        }
+        label{
+            display: block;
+            margin: 5px 0;
+            font-weight: bold; 
+         }
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 20px rgba(218, 127, 41, 0.1);
+        }
+        button{
+            width: 100%;
+            background-color: #5a3e36;
+            color: white;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+             padding: 10px;
+
+        }
+        button:hover{
+            background-color: #3e2c28;
+        }
+        .hidden{
+            display: none;
+        }
+        .result{
+            /*background-color: #fdfaf7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;*/
+
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 80px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .result h3{
+            text-align: center;
+            color: #5a3e36;
+        }
+        #outputText p{
+            color: #a04936;
+        }
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+
+        }
+        th, td{
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th{
+            background-color: rgb(237, 225, 207);
+
+        } 
+         td{
+            background-color: rgb(238, 231, 222);
+
+        } 
+    </style>
+</head>
+
+<body style="background-color: rgb(237, 229, 218);">
+<section id="navbar">
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a id="nav" class="navbar-brand" href="#"><img src="images/Cafe-2.jpg" alt="" width="70px" height="50px" style="margin-right: 10px;">Coffee Smart Order</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-marcup" aria-controls="navbar-Nav" style="background-color: rgb(226, 191, 145);">
+                <span class="navbar-toggler-icon" style="background-color: antiquewhite;"></span>
+                </button>
+            <div class="collapse navbar-collapse" id="navbar-marcup">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#footer" class="nav-link">Cantact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</section>
+<!-- end navbar -->
+
+<section id="banner" class="hero">
+   <div class="container-floid" id="banner">
+        <div class="row" style="width: 100%;">
+            <div class="col">
+                
+        
+      
+<!-- end banner -->
+
+
+    <!-- login form -->
+    <div class="contaner" id="loginForm">
+        <h2>Login</h2>
+        <label>User name</label>
+        <select id="loginUsername" required>
+            <option value="">Select...</option>
+            <option value="admin">admin</option>
+            <option value="user">user</option>
+        </select>
+        <label for="">Password</label>
+        <input placeholder="password(1234)" type="password" id="loginPassword" required>
+        <button onclick="handleLogin()">Login</button>
+    </div>
+
+    </div>
+    </div>
+
+    <!-- coffee order form -->
+     <div class="contanr hidden" id="orderForm">
+        <h2>Coffee order</h2>
+        <label for="">Your Name</label>
+        <input type="text" id="name" required>
+        
+        <label for="">Your age</label>
+        <input type="number" id="age" required min="1">
+
+        <label for="">Coffee Type</label>
+        <select name="" id="coffee" required>
+            <option value="espresso">Espresso ($2.50)</option>
+            <option value="latte">Latte ($3.50)</option>
+            <option value="cappuccino">Cappuccino ($4.00)</option>
+        </select>
+
+        <label for="">Quantity</label>
+        <input type="number" id="quantity" required min="1">
+
+        <label for="">People Splitting the bill (1-3)</label>
+        <input type="number" id="split" required min="1" max="3">
+
+        <label for="">Tip Percentage</label>
+        <select name="" id="tip">
+            <option value="0">0%</option>
+            <option value="5">5%</option>
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+        </select>
+
+        <button onclick="calculateOrder()">Calculate</button>
+        </div>
+
+        <div class="result hidden" id="resultBox">
+            <h3>Order Summary</h3>
+            <div id="outputText"></div>
+            <table>
+                <tbody id="outputTable"></tbody>
+            </table>
+            
+            <button onclick="resetForm()">Back</button>
+
+        </div>
+     </div>
+
+   </div>
+</section>
+
+<script>
+    let userRole = "";
+    let securityLevel = "";
+    loginUser = "";
+
+    function handleLogin(){
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+
+    if ((username === "admin" || username === "user") && password === "1234"){
+    
+    loginUser = username;
+    userRole = username;
+    securityLevel = (username === "admin") ? "high" : "low";
+
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('orderForm').classList.remove('hidden');
+        }
+        else{
+            alert("Invalid login credentials!");
+        }
+    }
+
+    function calculateOrder(){
+        const name = document.getElementById("name").value;
+        const age = parseInt(document.getElementById("age").value);
+        const coffeeType = document.getElementById("coffee").value;
+        const quantity = parseInt(document.getElementById('quantity').value);
+        const split = parseInt(document.getElementById('split').value);
+        const tipPercent = parseInt(document.getElementById("tip").value);
+
+         if(!name || isNaN(age) || !coffeeType || isNaN(quantity) || isNaN(split)){
+             alert("please fill the form");
+             return;
+         }
+
+
+        const coffeeNames = {
+            espresso: "Espresso",
+            latte: "Latte", cappuccino: 
+            "Cappuccino"
+        };
+
+        const priceMap = {
+            espresso: 2.5,
+            latte: 3.5,
+            cappuccino: 4.0
+        };
+
+    let pricePerCup = priceMap[coffeeType];
+    let orginalTotal = pricePerCup * quantity;
+    let discount = (age < 18 || age > 60) ? orginalTotal * 0.1 : 0;
+    let finalTotal = orginalTotal - discount;
+    let tipAmount = finalTotal * (tipPercent / 100);
+    let totalWithTip = finalTotal + tipAmount;
+    let perPerson = (totalWithTip / split).toFixed(2);
+    
+    // display output
+       
+
+    document.getElementById("orderForm").classList.add("hidden");
+
+    document.getElementById("resultBox").classList.remove("hidden");
+    
+    // document.getElementById("outputText").innerHTML =
+    //  `<p><strong>User:</strong>${loginUser} | Role: ${userRole} | Security: ${securityLevel}</p>
+    // <p><strong>Customer Name:</strong> ${name} | Age: ${age}</p>
+    // <p><strong>Coffee Type:</strong> ${coffeeNames[coffeeType]} ×  ${quantity} cups @ $${pricePerCup}</p>`;
+
+     document.getElementById("outputText").innerHTML =
+     `<p><strong>User Role:</strong>${loginUser}</p>
+    <p><strong>Customer Name:</strong> ${name} | Age: ${age}</p>
+    <p><strong>Coffee Type:</strong> ${coffeeNames[coffeeType]} ×  ${quantity} cups @ $${pricePerCup}</p>`;
+   
+    document.getElementById("outputTable").innerHTML =
+     `<tr><th>Orginal Total</th><td>$${orginalTotal.toFixed(2)}</td></tr>
+        <tr><th>Discount</th><td>$${discount.toFixed(2)}</td></tr>
+        <tr><th>Final Total</th><td>$${finalTotal.toFixed(2)}</td></tr>
+
+        <tr><th>Tip (${tipPercent}%)</th>
+            <td> $${tipAmount.toFixed(2)}</td></tr>
+    
+        <tr><th>Total With Tip</th><td>$${totalWithTip.toFixed(2)}</td></tr>
+        <tr><th>Each Pays (${split} Person)</th><td>$${perPerson}</td></tr>`;
+
+        
+         }
+
+         function resetForm(){
+            document.getElementById("orderForm").style.display = 'block';
+            document.getElementById('resultBox').style.display = 'none';
+         }
+
+</script>
+
+    <!-- <script src="bootstrap-5.3.6-dist/js/bootstrap.min.js"></script> -->
+
+    <!-- online -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+
+
+
+</body>
+</html> 
+
+

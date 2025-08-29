@@ -1,0 +1,107 @@
+
+body{
+    width: 100%;
+}
+.navbar{
+    background-color: rgb(44, 25, 5);
+
+}
+.navbar a{
+    color: antiquewhite;
+    font-size: 20px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+
+    /* //Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif */
+}
+
+.navbar a:hover{
+    color: rgba(159, 237, 13, 0.945);
+}
+
+#banner{
+    height: 760px;
+    background-image: url('images/کافه-رستوران-میم-نیاوران-1024x741.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;    
+    
+}
+#banner h2{
+     text-align: center;
+    /* padding: 10px 0; */
+    margin: auto;
+    color: #180118;
+   
+}
+
+     a .btn{
+    box-shadow: 0 10px 0px 0 rgba(16, 17, 19, 0.15);
+    /* border-radius: 25px 0px 25px 0px; */
+    color: black;
+    /* padding: 10px 15px; */
+    font-size: 20px;
+    /* margin-top: 20px; */
+    /* margin: 10px; */
+    /* padding: 15px; */
+    font-family: 'Raleway', sans-serif;
+    border-radius: 5px;
+    border: 1px solid rgb(204, 154, 89);
+        
+
+  }
+ a .btn:hover{
+    transform: translateY(4px);
+    cursor: pointer;
+    color: #180118;
+  }
+  
+  /* menu */
+  /* .card-body, .card{
+    background-color: blueviolet;
+  } */
+  
+
+
+.card{
+    transform: transform 0.3s ease;
+}
+
+.card:hover{
+    transform: scale(1.1);
+}
+
+
+  /* footer */
+  @media (max-width: 900px) {
+    #footer{
+        text-align: center;
+    }   
+} 
+
+/* @media (max-width: 900px) {
+    #footer{
+        text-align: center;
+    }   
+}  */
+p{
+    color: antiquewhite;
+}
+h6{
+color: antiquewhite;
+}
+i{
+    color: antiquewhite;
+}
+a i{
+    color: antiquewhite;
+}
+a i:hover{
+    color: rgba(159, 237, 13, 0.945);
+}
+
+.custom-imge{
+    width: 100%;
+    object-fit: cover;
+}
+h1{
+    color:rgb(71, 55, 39);
+}
